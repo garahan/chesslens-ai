@@ -1,63 +1,42 @@
 # ChessLens AI
 
-I’m building ChessLens to make checking a chess position on my phone easier. Pick a screenshot, fix any pieces the scanner missed, and let Stockfish help you work out what to play next.
+Live at [chesslens-ai.vercel.app](https://chesslens-ai.vercel.app)
 
-Duolingo is the default scanner. If your screenshot comes from another chess app or website, you can switch to **General** in the scan details.
+I built ChessLens to make checking a chess position on my phone quick and painless. Pick a screenshot, fix any square the scanner missed, and let Stockfish walk through the best continuation.
 
-## Give it a try
+Duolingo Chess is the default scanner since that is what I test against most. If your screenshot comes from another app or site, switch to **General** in the scan details.
 
-1. Tap **Choose image**, or open the camera.
-2. Check the board. Tap any square if a piece needs changing.
-3. Choose whose turn it is and tap **Analyze**.
+## How to use it
 
-If the board looks cropped or shifted, try **Adjust board crop**. You can also set up a position yourself or paste a FEN.
+1. Tap **Choose image** or open the camera.
+2. Check the detected board and tap any square if a piece needs adjusting.
+3. Confirm whose turn it is and tap **Analyze**.
 
-## A few things I wanted in here
+If a screenshot is cropped or shifted, use **Adjust board crop**. You can also set up a position manually or paste a FEN directly.
 
-- A board that’s easy to see and buttons that are easy to reach on a phone.
-- Stockfish 19 analysis, with a depth limit or **∞** if you want to keep it thinking.
-- Six ready-made looks: Classic Club, Midnight, Matcha, Royal, Ocean, and Sunset. Or mix eight boards, six piece styles, and four finishes yourself.
-- Soft sounds for moves, captures, checks, and scans. The speaker button at the top mutes them, and there’s a preview in settings.
-- Offline scanning and analysis, with your position and moves saved on your device.
-- Optional learning from your corrections and tracking between screenshots of the same game.
+## What's inside
 
-Castling, en passant, promotions, checks, and draw rules are handled too. A screenshot can’t tell us whether a king already moved or what happened on the previous turn, so those details need to come from you or the recorded game. They’re under **Advanced position options** when you need them.
+- Phone-friendly board and controls designed for one-handed use.
+- On-device Stockfish analysis with depth controls or open-ended (`∞`) search.
+- Calibrated Duolingo board detection plus a browser-side ONNX fallback for general chessboards.
+- Six preset themes (Classic Club, Midnight, Matcha, Royal, Ocean, Sunset), plus mix-and-match boards, piece sets, and finishes.
+- Subtle sound effects for moves, captures, checks, and scans (mutable from the top bar).
+- Offline scanning and analysis with positions saved locally on your device.
 
-## Pick your look
-
-Open **Tools → Make it yours** for a preview of each look. One tap changes the app, board, and pieces together. **Make it your own** lets you change them separately, including Studio colors and a setting that follows your phone’s light or dark mode. Your choices stay saved, even offline. **Reset appearance** takes you back to the classic look.
-
-## Put it on your Home Screen
-
-In Safari, tap **Share → Add to Home Screen**. Open the new icon while you’re online and wait for **Ready offline**. The first download is about 33 MB; after that, scanning and Stockfish can run without a connection.
-
-Your images stay on your device. iOS can clear website storage when space is low, so check the offline status before relying on it without internet. **Retry** downloads anything missing.
-
-## What still needs work
-
-Recognition is the part I’m working on most. It can still mix up pieces, so give the board a quick look before analyzing. The match percentage is a visual score, not a promise that every square is right.
-
-The original test screenshot and its five edited versions all pass, but they come from the same image. That’s a useful check, not enough to claim near-perfect results on everyone’s screenshots. There’s more detail in the [recognition notes](docs/recognition.md) and [chess rules notes](docs/chess-rules.md).
-
-## Run it locally
-
-You’ll need Node.js 22.18 or newer.
+## Running locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-To run the checks and make a production build:
+Build and run tests:
 
 ```bash
-npm test
 npm run build
-npm run preview
+npm test
 ```
 
-It’s built with React, TypeScript, and Vite. On Vercel, use `npm run build` and the `dist` output folder. More UI and browser testing notes are in [docs/ui-refactor.md](docs/ui-refactor.md).
+## Stack
 
-## Credits
-
-Analysis runs on [Stockfish](https://stockfishchess.org/) (GPLv3). The general scanner uses `@scoriiu/fenshot` (MIT), and move handling uses `chess.js`. The repo includes numerical piece references, not full Duolingo screenshots or character artwork. This is an independent project, not an official Duolingo app.
+React, TypeScript, Vite, Stockfish WASM, ONNX Runtime Web, and Vercel.
